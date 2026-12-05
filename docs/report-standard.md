@@ -40,3 +40,25 @@ info: 3
 ```
 
 The authoritative machine-readable source remains `findings.json`.
+
+## Assigning severity
+
+Choose severity from the observed condition, its impact on the affected host and
+the urgency of the next operator action. State the object, supporting evidence
+and action in the existing finding fields. Use the same criteria across
+platforms. A local baseline provides context for what changed.
+
+| Severity | When to assign it | Example |
+|---|---|---|
+| critical | Direct evidence establishes ongoing harm or imminent loss of an essential function and calls for immediate attention. | Writes to the case volume are failing and evidence collection is losing records. |
+| high | A verified exposure or failure puts an important function or privileged asset at risk and calls for prompt investigation. | An unprivileged group gained write access to the executable of an enabled privileged service. |
+| medium | A meaningful change or degradation needs investigation while the affected function remains available. | A monitored volume crossed its configured free-space threshold and writes still succeed. |
+| low | A bounded deviation has limited observed impact and can enter routine review. | An explicitly monitored noncritical configuration changed from its baseline. |
+| info | A relevant observation supplies context without a demonstrated adverse effect. | A selected baseline was created successfully. |
+
+A missing tool or denied source belongs in collection status. A separate
+finding about loss of required telemetry needs its own evidence, affected
+function and next action. Keep stable rule IDs across repeated runs. When an
+allowlist applies, retain the raw observation and coverage and limit the effect
+to the documented finding. Check a benign match, a near-match and an independent
+actionable condition before promoting a tuning change.

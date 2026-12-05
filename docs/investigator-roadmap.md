@@ -5,6 +5,9 @@ checks. Include current collection capabilities, saved-case review, disk imaging
 deleted-file recovery, RAM acquisition, and memory analysis on both platforms.
 This file records implementation work, not a support claim.
 
+For the proposed implementation, expected results and acceptance cases for each
+remaining item, see the [investigator completion design](decisions/001-investigator-completion.md).
+
 ## Delivery ledger
 
 | Slice | Implementation | Validation |
